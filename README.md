@@ -163,7 +163,7 @@ jinggame/                           # 项目根目录
 
 ## 如何运行
 
-### � 快速启动（推荐）
+### 🚀 快速启动（推荐）
 ```bash
 # Windows 用户
 start.bat
@@ -172,7 +172,19 @@ start.bat
 ./start.sh
 ```
 
-### �🖥️ 本地运行
+### 🌐 部署到GitHub
+```bash
+# 图形化部署工具（推荐）
+.\github-deploy.bat
+
+# 命令行部署
+.\push-to-github.bat
+
+# PowerShell版本（彩色输出）
+.\push-to-github.ps1
+```
+
+### 🖥️ 本地运行
 1. 下载或克隆项目到本地
 2. 使用浏览器打开 `index.html` 文件
 3. 开始游戏！

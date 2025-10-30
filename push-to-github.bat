@@ -1,41 +1,51 @@
 @echo off
-echo 🚀 GitHub 推送脚本
+chcp 65001 >nul
 echo.
-echo 使用方法:
-echo 1. 先在GitHub上创建名为 'tictactoe-game' 的空仓库
-echo 2. 运行此脚本时输入你的GitHub用户名
+echo ==============================================
+echo    GitHub Push Script - TicTacToe Game
+echo ==============================================
+echo.
+echo Usage Instructions:
+echo 1. First create an empty repository named 'tictactoe-game' on GitHub
+echo 2. Enter your GitHub username when prompted
 echo.
 
-set /p username="请输入你的GitHub用户名: "
+set /p username="Please enter your GitHub username: "
 if "%username%"=="" (
-    echo 错误: 用户名不能为空!
+    echo Error: Username cannot be empty!
     pause
     exit /b 1
 )
 
 echo.
-echo 正在连接到 GitHub...
+echo Connecting to GitHub...
 git remote add origin https://github.com/%username%/tictactoe-game.git
 
-echo 设置主分支为 main...
+echo Setting main branch...
 git branch -M main
 
-echo 推送代码到 GitHub...
+echo Pushing code to GitHub...
 git push -u origin main
 
 if %errorlevel% equ 0 (
     echo.
-    echo ✅ 成功推送到 GitHub!
-    echo 🌐 仓库地址: https://github.com/%username%/tictactoe-game
-    echo 🎮 在线游戏: https://%username%.github.io/tictactoe-game
+    echo ===============================================
+    echo   SUCCESS: Code pushed to GitHub!
+    echo ===============================================
+    echo Repository URL: https://github.com/%username%/tictactoe-game
+    echo Online Game URL: https://%username%.github.io/tictactoe-game
     echo.
-    echo 💡 提示: 可以在仓库设置中启用 GitHub Pages 来在线部署游戏
+    echo Tips: You can enable GitHub Pages in repository settings 
+    echo       to deploy the game online
 ) else (
     echo.
-    echo ❌ 推送失败，请检查:
-    echo 1. GitHub用户名是否正确
-    echo 2. 是否已在GitHub上创建 'tictactoe-game' 仓库
-    echo 3. 是否有权限访问该仓库
+    echo ===============================================
+    echo   FAILED: Push unsuccessful
+    echo ===============================================
+    echo Please check:
+    echo 1. Is the GitHub username correct?
+    echo 2. Have you created 'tictactoe-game' repository on GitHub?
+    echo 3. Do you have access permissions to the repository?
 )
 
 echo.
