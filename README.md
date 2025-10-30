@@ -2,6 +2,12 @@
 
 一个功能丰富的网页版井字棋游戏，支持双人对战和人机对战模式。
 
+## 🎮 在线演示
+
+**🌐 立即游玩**：https://haichuanhz.github.io/tictactoe-game
+
+> 注：如果链接无法访问，请按照 [GitHub Pages设置指南](GITHUB_PAGES_SETUP.md) 启用在线部署
+
 ## 功能特点
 
 ### 基础功能
