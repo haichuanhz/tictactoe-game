@@ -19,7 +19,16 @@ if "%username%"=="" (
 
 echo.
 echo Connecting to GitHub...
-git remote add origin https://github.com/%username%/tictactoe-game.git
+
+REM Check if remote origin already exists
+git remote get-url origin >nul 2>&1
+if %errorlevel% equ 0 (
+    echo Remote origin already exists, updating URL...
+    git remote set-url origin https://github.com/%username%/tictactoe-game.git
+) else (
+    echo Adding remote origin...
+    git remote add origin https://github.com/%username%/tictactoe-game.git
+)
 
 echo Setting main branch...
 git branch -M main

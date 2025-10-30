@@ -95,7 +95,16 @@ goto menu
 :push
 echo.
 echo Connecting to GitHub... / 连接GitHub中...
-git remote add origin https://github.com/%username%/tictactoe-game.git 2>nul
+
+REM 先检查远程仓库是否已存在
+git remote get-url origin >nul 2>&1
+if %errorlevel% equ 0 (
+    echo Remote origin already exists, updating URL... / 远程仓库已存在，更新URL...
+    git remote set-url origin https://github.com/%username%/tictactoe-game.git
+) else (
+    echo Adding remote origin... / 添加远程仓库...
+    git remote add origin https://github.com/%username%/tictactoe-game.git
+)
 
 echo Setting main branch... / 设置主分支...
 git branch -M main

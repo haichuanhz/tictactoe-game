@@ -27,8 +27,24 @@ Write-Host ""
 Write-Host "正在连接到 GitHub..." -ForegroundColor Yellow
 
 try {
-    # 添加远程仓库
-    $gitResult = git remote add origin "https://github.com/$username/tictactoe-game.git" 2>&1
+    # 检查远程仓库是否已存在
+    $remoteExists = $false
+    try {
+        git remote get-url origin 2>&1 | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+            $remoteExists = $true
+        }
+    } catch {
+        $remoteExists = $false
+    }
+    
+    if ($remoteExists) {
+        Write-Host "远程仓库已存在，更新URL..." -ForegroundColor Yellow
+        git remote set-url origin "https://github.com/$username/tictactoe-game.git"
+    } else {
+        Write-Host "添加远程仓库..." -ForegroundColor Yellow
+        git remote add origin "https://github.com/$username/tictactoe-game.git"
+    }
     
     # 设置主分支
     Write-Host "设置主分支为 main..." -ForegroundColor Yellow
