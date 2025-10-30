@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>移动端测试 - 井字棋游戏</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-info {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            margin: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .test-button:active {
+            transform: scale(0.95);
+            background: #5a6fd8;
+        }
+        .features {
+            list-style: none;
+            padding: 0;
+        }
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .features li:before {
+            content: "✅ ";
+            color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h1>📱 移动端测试页面</h1>
+        <p>这个页面用于测试井字棋游戏在移动设备上的表现。</p>
+        
+        <h2>🔧 修复内容</h2>
+        <ul class="features">
+            <li>添加了专门的移动端触摸事件处理</li>
+            <li>使用 touchend 事件替代 click 事件</li>
+            <li>添加了 touch-action: manipulation 防止双击缩放</li>
+            <li>移除了 preventDefault() 避免事件冲突</li>
+            <li>添加了触摸反馈效果</li>
+            <li>优化了按钮最小触摸区域（44x44px）</li>
+            <li>移除了移动端的粘性hover效果</li>
+            <li>添加了 -webkit-tap-highlight-color: transparent</li>
+        </ul>
+        
+        <h2>🧪 测试步骤</h2>
+        <ol>
+            <li>在手机浏览器或开发者工具的移动模拟器中打开游戏</li>
+            <li>测试点击棋盘格子是否正常下棋</li>
+            <li>测试模式切换按钮是否响应</li>
+            <li>测试控制按钮（重新开始等）是否正常</li>
+            <li>检查触摸反馈效果是否流畅</li>
+        </ol>
+        
+        <a href="../index.html" class="test-button">🎮 开始测试游戏</a>
+        <a href="test-audio.html" class="test-button">🔊 测试音效</a>
+        <a href="color-test.html" class="test-button">🎨 测试棋子颜色</a>
+    </div>
+    
+    <div class="test-info">
+        <h2>📊 推荐测试设备尺寸</h2>
+        <p>在开发者工具中测试以下尺寸：</p>
+        <ul>
+            <li><strong>iPhone SE:</strong> 375x667</li>
+            <li><strong>iPhone 12 Pro:</strong> 390x844</li>
+            <li><strong>Samsung Galaxy S20:</strong> 360x800</li>
+            <li><strong>iPad:</strong> 768x1024</li>
+            <li><strong>iPad Pro:</strong> 1024x1366</li>
+        </ul>
+    </div>
+    
+    <script>
+        // 简单的触摸测试功能
+        document.addEventListener('DOMContentLoaded', function() {
+            let touchCount = 0;
+            const testInfo = document.querySelector('.test-info');
+            
+            document.addEventListener('touchstart', function() {
+                touchCount++;
+                if (touchCount === 1) {
+                    const touchIndicator = document.createElement('div');
+                    touchIndicator.innerHTML = '<h3>✅ 触摸事件正常工作！</h3><p>检测到触摸事件，移动端功能正常。</p>';
+                    touchIndicator.style.cssText = 'background:#e8f5e8;padding:15px;border-radius:10px;margin-top:20px;border:2px solid #4caf50;';
+                    testInfo.appendChild(touchIndicator);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

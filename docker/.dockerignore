@@ -1,0 +1,40 @@
+# Git相关
+.git
+.gitignore
+
+# VS Code
+.vscode
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# Node.js (如果有)
+node_modules/
+npm-debug.log*
+
+# Python (如果有)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Docker相关
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# 部署脚本
+deploy.sh
+deploy.bat
+
+# 文档文件（可选，如果不想包含在镜像中）
+README.md
+无限模式使用指南.md

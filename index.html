@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>井字棋游戏</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>井字棋游戏</h1>
+        </header>
+        
+        <div class="game-modes">
+            <button id="pvp-mode" class="mode-btn active">双人对战</button>
+            <button id="ai-mode" class="mode-btn">人机对战</button>
+            <button id="infinite-mode" class="mode-btn">无限模式</button>
+        </div>
+        
+        <div class="game-info">
+            <div class="current-player">
+                <span id="player-display">玩家 X</span> 的回合
+            </div>
+            <div class="infinite-status hidden" id="infinite-status">
+                <div class="infinite-indicator">
+                    <span class="infinite-icon">♾️</span>
+                    <span>无限模式进行中...</span>
+                    <button id="stop-infinite-btn" class="stop-btn">停止</button>
+                </div>
+                <div class="infinite-timer">
+                    <span>本轮时间: <span id="round-timer">00:00</span></span>
+                    <span>总用时: <span id="total-timer">00:00</span></span>
+                </div>
+            </div>
+            <div class="score">
+                <span>X: <span id="x-score">0</span></span>
+                <span>O: <span id="o-score">0</span></span>
+                <span>平局: <span id="tie-score">0</span></span>
+            </div>
+        </div>
+        
+        <div class="game-container">
+            <div id="game-board" class="game-board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+        </div>
+        
+        <div class="game-controls">
+            <button id="reset-btn" class="control-btn">重新开始</button>
+            <button id="clear-score-btn" class="control-btn">清空分数</button>
+            <button onclick="window.open('tests/test-audio.html', '_blank')" class="control-btn">🔊 测试音效</button>
+        </div>
+        
+        <div id="game-result" class="game-result hidden">
+            <div class="result-content">
+                <h2 id="result-message"></h2>
+                <div id="infinite-countdown" class="infinite-countdown hidden">
+                    <p>下一轮将在 <span id="countdown-timer">3</span> 秒后开始</p>
+                    <div class="countdown-bar">
+                        <div class="countdown-progress"></div>
+                    </div>
+                    <button id="skip-countdown-btn" class="skip-btn">立即开始</button>
+                </div>
+                <button id="play-again-btn" class="play-again-btn">再玩一局</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="src/js/script.js"></script>
+</body>
+</html>
